@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Leilão sem título",
+    "initial_value": 100000,
+    "link": "https://www.leilaoimovel.com.br/imovel/mg/belo-horizonte/residencial-residencial-honduras-2-quartos-1-vaga-na-garagem-wc-sala-cozinha-imovel-caixa-economica-federal-cef-2636856-8787710971110-venda-direta-caixa",
+    "image_url": "https://via.placeholder.com/300",
+    "status": "Aberto",
+    "description": "",
+    "source": "mini_arremate_crawler_enhanced",
+    "crawled_at": "2026-01-15T17:28:49.831209",
+    "method": "auto",
+    "fetch_method": "cloudscraper"
+  }
+]

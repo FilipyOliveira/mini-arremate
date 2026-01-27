@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Leilão sem título",
+    "initial_value": 100000,
+    "link": "https://httpbin.org",
+    "image_url": "https://via.placeholder.com/300",
+    "status": "Aberto",
+    "description": "",
+    "source": "mini_arremate_crawler",
+    "crawled_at": "2026-01-15T16:26:45.918067"
+  }
+]

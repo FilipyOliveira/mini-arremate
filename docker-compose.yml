@@ -1,0 +1,91 @@
+# services:
+#   postgres:
+#     image: postgres:15
+#     container_name: mini_arremate_db
+#     environment:
+#       POSTGRES_DB: mini_arremate
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: postgres
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+
+#   backend:
+#     build: ./backend
+#     container_name: mini_arremate_backend
+#     command: npm run dev
+#     ports:
+#       - "3000:3000"
+#     environment:
+#       DB_HOST: postgres
+#       DB_PORT: 5432
+#       DB_NAME: mini_arremate
+#       DB_USER: postgres
+#       DB_PASSWORD: postgres
+#     depends_on:
+#       - postgres
+
+#   crawler:
+#     build: ./crawler
+#     container_name: mini_arremate_crawler
+#     depends_on:
+#       - backend
+
+#   frontend:               # ✅ TEM que estar AQUI
+#     build: ./frontend
+#     container_name: mini_arremate_frontend
+#     ports:
+#       - "5173:5173"
+#     depends_on:
+#       - backend
+
+# volumes:
+#   postgres_data:
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: mini_arremate_db
+    environment:
+      POSTGRES_DB: mini_arremate
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build: ./backend
+    container_name: mini_arremate_backend
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: mini_arremate
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    container_name: mini_arremate_frontend
+    command: npm run dev
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  crawler:
+    build: ./crawler
+    container_name: mini_arremate_crawler
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

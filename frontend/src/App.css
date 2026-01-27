@@ -1,0 +1,139 @@
+/* 1. Atualização das Variáveis de Cores (Cores fiéis à imagem) */
+:root {
+  --primary-orange: #f47c56;    /* Laranja da barra e preço */
+  --secondary-teal: #2a9d8f;    /* Verde do badge de desconto */
+  --auction-blue: #2d5a88;      /* Azul da 2ª praça e ícone de mais */
+  --text-gray: #65676b;
+  --bg-light: #f4f4f4;
+  --nav-font-size: 14px;
+}
+
+/* 2. Ajuste do Root (Removendo o "text-align: center" que vem no Vite) */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  /* Removido o padding e text-align center para não centralizar o texto dos cards */
+  width: 100%;
+}
+
+/* 3. Estilos Base para o corpo da página */
+body {
+  margin: 0;
+  background-color: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Reset de botões para não herdarem estilos indesejados */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/*////////////////////////////*/
+/* Seu código de Cabeçalho abaixo permanece igual, 
+   apenas as cores usarão as variáveis atualizadas */
+/*////////////////////////////*/
+
+.main-header {
+  background: #fff;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn-register {
+  background-color: var(--primary-orange); /* Agora usa o #f47c56 exato */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+/*////////////////////////////
+/* Cabeçalho */
+/*////////////////////////////
+
+/* Logos */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.divider {
+  width: 1px;
+  height: 40px;
+  background-color: #ccc;
+}
+
+.partner span {
+  display: block;
+  font-size: 10px;
+  color: #888;
+}
+
+/* Menu */
+.nav-menu ul {
+  display: flex;
+  list-style: none;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--text-gray);
+  font-size: var(--nav-font-size);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Botões */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.login-link {
+  text-decoration: none;
+  color: var(--text-gray);
+  font-size: var(--nav-font-size);
+}
+
+.btn-register {
+  background-color: var(--primary-orange);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-register:hover {
+  background-color: #e07647;
+}
+
+/*///////////////////////////////
+/*card
+/*------------------------------*/
+
+.closing-date-bar .icon { margin-right: 8px; }
+
+.card-content { padding: 16px; }
+
+.tags { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.tag {
+  background: #f0f2f5;
+  color: #65676b;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
